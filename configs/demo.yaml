@@ -1,0 +1,38 @@
+experiment: demo
+data:
+  candidates: ../demo_data/candidates.csv
+  boundary: null
+  candidate_x: x
+  candidate_y: y
+  candidate_crs: EPSG:32649
+  projection: EPSG:32649
+  daily:
+    path: ../demo_data/daily.nc
+    variable: concentration
+    x: x
+    y: y
+    crs: EPSG:32649
+    unit: ug m-3
+  monthly:
+    path: ../demo_data/monthly.nc
+    variable: concentration
+    x: x
+    y: y
+    crs: EPSG:32649
+    unit: ug m-3
+regionalization:
+  k_min: 2
+  k_max: 3
+  fixed_k: 2
+sampling:
+  budgets:
+  - 5
+  - 6
+execution:
+  runs: 3
+  workers: 2
+gp:
+  nu_candidates:
+  - 1.5
+  restarts: 0
+  maxiter: 20

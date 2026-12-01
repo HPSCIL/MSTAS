@@ -1,0 +1,8 @@
+experiment: shenzhen_pm25
+data:
+  daily:
+    path: ../data/pm25/daily/*.nc
+    variable: PM2.5
+  monthly:
+    path: ../data/pm25/monthly/*.nc
+    variable: PM2.5

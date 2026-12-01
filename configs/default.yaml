@@ -1,0 +1,82 @@
+experiment: mstAS
+output_dir: ../outputs
+data:
+  candidates: ../data/reference/SZ_grid_points_2km.csv
+  boundary: ../data/reference/SZ_ploy.shp
+  excluded_boundary: null
+  projection: EPSG:32649
+  candidate_crs: EPSG:32649
+  candidate_x: x_32649
+  candidate_y: y_32649
+  candidate_id: id
+  grid_spacing_m: 2000.0
+  start: '2021-01-01'
+  end: '2021-12-31'
+  daily:
+    path: ../data/daily/*.nc
+    variable: PM2.5
+    x: lon
+    y: lat
+    time: time
+    crs: EPSG:4326
+    unit: unknown
+    date_regex: '(?P<date>\d{8})'
+    select: {}
+  monthly:
+    path: ../data/monthly/*.nc
+    variable: PM2.5
+    x: lon
+    y: lat
+    time: time
+    crs: EPSG:4326
+    unit: unknown
+    date_regex: '(?P<date>\d{6})(?!\d)'
+    select: {}
+  missing:
+    daily: {max_temporal_gap: 7, spatial_neighbors: 8, max_spatial_distance_m: 10000, idw_power: 2, max_missing_fraction: 0.1}
+    monthly: {max_temporal_gap: 1, spatial_neighbors: 8, max_spatial_distance_m: 10000, idw_power: 2, max_missing_fraction: 0.1}
+regionalization:
+  k_min: 2
+  k_max: 8
+  k_prefer: 4.5
+  beta_balance: 0.15
+  beta_complexity: 0.08
+  balance_threshold: 0.5
+  fixed_k: null
+sampling:
+  budgets: [11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+  initial_budget: null
+  minimum_per_region: 2
+  spacing_multiplier: 2.5
+  initialization: {cv_power: 2.0, distance_power: 0.5, max_attempts: 100}
+gp:
+  # Spatial coordinates in grid-spacing units; time in 30-day units.
+  time_unit_days: 30.0
+  nu_candidates: [0.5, 1.5, 2.5]
+  spatial_initial: 3.0
+  spatial_bounds: [0.1, 100.0]
+  temporal_initial: 3.0
+  temporal_bounds: [0.1, 100.0]
+  # Signal/noise bounds are multiples of selected training-response variance.
+  signal_bounds: [0.01, 100.0]
+  noise_initial: 0.05
+  noise_bounds: [0.000001, 1.0]
+  variance_floor: 0.000001
+  jitter: 0.00000001
+  restarts: 1
+  maxiter: 100
+  ftol: 0.0000001
+evaluation:
+  # Fixed [signal variance, spatial length, temporal length, noise variance].
+  # These are numerical starting defaults, in configured concentration units.
+  # Set deliberately before a comparison; no fitting to unselected targets.
+  params: [1.0, 3.0, 3.0, 0.05]
+  nu: 1.5
+  jitter: 0.00000001
+  tie_tolerance: 0.000000000001
+execution:
+  runs: 5000
+  seed: 2024
+  workers: 2
+  threads_per_worker: 1
+reporting: {dpi: 300, formats: [png], make_figures: true}

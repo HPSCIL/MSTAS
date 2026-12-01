@@ -1,0 +1,8 @@
+experiment: shenzhen_no2
+data:
+  daily:
+    path: ../data/no2/daily/*.nc
+    variable: NO2
+  monthly:
+    path: ../data/no2/monthly/*.nc
+    variable: NO2
